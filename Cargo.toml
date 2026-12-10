@@ -4,7 +4,6 @@ exclude = ["measure"]
 resolver = "3"
 
 [workspace.package]
-version      = "0.1.0"
 edition      = "2024"
 rust-version = "1.89"
 license      = "MIT OR Apache-2.0"
@@ -13,7 +12,7 @@ publish      = false
 [package]
 name                       = "sema"
 description                = "Sema version 0: Markdown read into a typed document tree and printed back."
-version.workspace          = true
+version                    = "0.1.1"
 edition.workspace          = true
 rust-version.workspace     = true
 license.workspace          = true
@@ -28,7 +27,7 @@ rkyv        = { version = "0.8", default-features = false, features = ["std", "b
 # serde with derive: the build base builds serde 1.0.229 with derive for every
 # repository, attaching serde_derive, so this workspace carries that edge.
 serde       = { version = "1.0.229", features = ["derive"] }
-datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "09a0526", optional = true }
+datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "8c83c8ec4072a5d5ade1faca752d5b1c3a277f2f", optional = true }
 
 [build-dependencies]
-ethos-zero = { git = "https://github.com/LiGoldragon/ethos-zero", rev = "1976e45" }
+ethos-zero = { git = "https://github.com/LiGoldragon/ethos-zero", rev = "689ad7551f02b832ba7f4cab983f062aad305a39" }

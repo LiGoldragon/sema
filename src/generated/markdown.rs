@@ -2,12 +2,15 @@
     dead_code,
     non_camel_case_types,
     non_snake_case,
+    unused_extern_crates,
     clippy::type_complexity
 )]
 #[rustfmt::skip]
+extern crate alloc;
+#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct Markdown(pub String);
+pub struct Markdown(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -23,7 +26,7 @@ pub struct ReadRefusal {
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub enum Problem {
-    Unsupported(String),
+    Unsupported(alloc::string::String),
     Missing(FrontMatterField),
 }
 #[rustfmt::skip]
@@ -35,7 +38,7 @@ pub enum FrontMatterField {
 }
 #[rustfmt::skip]
 pub trait Composable {
-    fn compose(&self) -> std::result::Result<sema::Document, ReadRefusal>;
+    fn compose(&self) -> core::result::Result<sema::Document, ReadRefusal>;
 }
 #[rustfmt::skip]
 pub trait Printable {

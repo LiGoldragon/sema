@@ -2,12 +2,15 @@
     dead_code,
     non_camel_case_types,
     non_snake_case,
+    unused_extern_crates,
     clippy::type_complexity
 )]
 #[rustfmt::skip]
+extern crate alloc;
+#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct InlineMarkdown(pub String);
+pub struct InlineMarkdown(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -26,16 +29,16 @@ pub struct InlineMarkdown(pub String);
 pub struct RenderedOutline {
     pub inline_markdown: InlineMarkdown,
     #[rkyv(omit_bounds)]
-    pub rendered_outline_vector: std::vec::Vec<RenderedOutline>,
+    pub rendered_outline_vector: alloc::vec::Vec<RenderedOutline>,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct RenderedPlace(pub std::vec::Vec<InlineMarkdown>);
+pub struct RenderedPlace(pub alloc::vec::Vec<InlineMarkdown>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct MarkdownBlock(pub String);
+pub struct MarkdownBlock(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -71,7 +74,7 @@ pub trait PlaceResolvable {
     fn resolved(
         &self,
         input: RenderedPlace,
-    ) -> std::result::Result<sema::Place, PlaceRefusal>;
+    ) -> core::result::Result<sema::Place, PlaceRefusal>;
 }
 #[rustfmt::skip]
 const _: () = {

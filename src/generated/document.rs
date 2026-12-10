@@ -2,12 +2,15 @@
     dead_code,
     non_camel_case_types,
     non_snake_case,
+    unused_extern_crates,
     clippy::type_complexity
 )]
 #[rustfmt::skip]
+extern crate alloc;
+#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct Document(pub std::vec::Vec<Block>);
+pub struct Document(pub alloc::vec::Vec<Block>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -26,7 +29,7 @@ pub struct Document(pub std::vec::Vec<Block>);
 pub struct Section {
     pub title: Title,
     #[rkyv(omit_bounds)]
-    pub block_vector: std::vec::Vec<Block>,
+    pub block_vector: alloc::vec::Vec<Block>,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -47,14 +50,14 @@ pub enum Block {
     Statement(Text),
     Section(#[rkyv(omit_bounds)] Section),
     CodeBlock(CodeBlock),
-    List(#[rkyv(omit_bounds)] std::vec::Vec<Block>),
-    Quote(#[rkyv(omit_bounds)] std::vec::Vec<Block>),
-    Table(std::vec::Vec<Row>),
+    List(#[rkyv(omit_bounds)] alloc::vec::Vec<Block>),
+    Quote(#[rkyv(omit_bounds)] alloc::vec::Vec<Block>),
+    Table(alloc::vec::Vec<Row>),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct Row(pub std::vec::Vec<Text>);
+pub struct Row(pub alloc::vec::Vec<Text>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -76,7 +79,7 @@ pub enum ProgrammingLanguage {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct Text(pub std::vec::Vec<TextPart>);
+pub struct Text(pub alloc::vec::Vec<TextPart>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -93,10 +96,10 @@ pub struct Text(pub std::vec::Vec<TextPart>);
     )
 )]
 pub enum TextPart {
-    Words(String),
+    Words(alloc::string::String),
     Emphasis(#[rkyv(omit_bounds)] Text),
     Strong(#[rkyv(omit_bounds)] Text),
-    InlineCode(String),
+    InlineCode(alloc::string::String),
     Reference(#[rkyv(omit_bounds)] Reference),
 }
 #[rustfmt::skip]
@@ -104,7 +107,7 @@ pub enum TextPart {
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct CodeBlock {
     pub programming_language: ProgrammingLanguage,
-    pub string: String,
+    pub string: alloc::string::String,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -129,11 +132,11 @@ pub struct Reference {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct Url(pub String);
+pub struct Url(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct Place(pub std::vec::Vec<Text>);
+pub struct Place(pub alloc::vec::Vec<Text>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -156,7 +159,7 @@ pub struct Depth(pub i64);
 pub struct Outline {
     pub title: Title,
     #[rkyv(omit_bounds)]
-    pub outline_vector: std::vec::Vec<Outline>,
+    pub outline_vector: alloc::vec::Vec<Outline>,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -178,7 +181,7 @@ pub struct Hit {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct Pattern(pub String);
+pub struct Pattern(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -242,11 +245,11 @@ pub enum EditRefusal {
 }
 #[rustfmt::skip]
 pub trait Structural {
-    fn outline(&self, input: Depth) -> std::vec::Vec<Outline>;
-    fn code(&self, input: Place) -> std::vec::Vec<CodeBlock>;
-    fn references(&self, input: Place) -> std::vec::Vec<Reference>;
-    fn search(&self, input_0: Kind, input_1: Pattern) -> std::vec::Vec<Hit>;
-    fn edit(&mut self, input: Edit) -> std::result::Result<Document, EditRefusal>;
+    fn outline(&self, input: Depth) -> alloc::vec::Vec<Outline>;
+    fn code(&self, input: Place) -> alloc::vec::Vec<CodeBlock>;
+    fn references(&self, input: Place) -> alloc::vec::Vec<Reference>;
+    fn search(&self, input_0: Kind, input_1: Pattern) -> alloc::vec::Vec<Hit>;
+    fn edit(&mut self, input: Edit) -> core::result::Result<Document, EditRefusal>;
 }
 #[rustfmt::skip]
 const _: () = {

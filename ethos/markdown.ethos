@@ -1,5 +1,5 @@
-; Source: psyche-belief 738727d23ec9e9cc6f37b018f428eee5c6cee057, vision/sema-v0.md
-; Pending the living: Sema v0 schema packet ruled by Psyche core Fable, inferred.
+; Source: psyche-belief 96416fd2691bbd1f538cc39917cc8b5abaed696f, vision/sema/0.md (vision:sema:0)
+; Where this differs from the vision, it follows Sema v0 edition 12, proposed by Psyche core Fable and awaiting the living.
 Library
 [ sema:[ Document ] ]
 [ Markdown.String                            ; the text, as it is written

@@ -1,12 +1,12 @@
-; Source: psyche-belief 738727d23ec9e9cc6f37b018f428eee5c6cee057, vision/sema-v0.md
-; Pending the living: FrontMatter, ModuleText and its reading ruled by Psyche core Fable, inferred.
+; Source: psyche-belief 96416fd2691bbd1f538cc39917cc8b5abaed696f, vision/sema/0.md (vision:sema:0)
+; Not in the vision: FrontMatter, ModuleText and its reading follow Sema v0 edition 12, proposed by Psyche core Fable and awaiting the living.
 Library
 [ sema:[ Document ReadRefusal ] ]            ; imports
 [ ModuleText.String                          ; types: the text, front matter then Markdown, as it is written
   ModuleName.String                          ;   a module's name, kind-subject, as written in the YAML
   Placement.[ SystemPrompt Skill ]           ;   where the module is placed
   FrontMatter.{ Description.String           ;   the front matter, typed; field order is print order
-                Dependencies.Vector<ModuleName>
+                Dependencies.⟦ ModuleName ⟧
                 Option<Placement> }
   Module.{ FrontMatter Document } ]          ;   a belief module: its front matter, then its body
 [ Composable.[ compose.[ Result<Module ReadRefusal> ] ] ; traits: a module text composes into a Module,

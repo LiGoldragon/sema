@@ -1,19 +1,19 @@
-; Source: psyche-belief 738727d23ec9e9cc6f37b018f428eee5c6cee057, vision/sema-v0.md
-; Pending the living: Sema v0 schema packet ruled by Psyche core Fable, inferred.
+; Source: psyche-belief 96416fd2691bbd1f538cc39917cc8b5abaed696f, vision/sema/0.md (vision:sema:0)
+; Where this differs from the vision, it follows Sema v0 edition 12, proposed by Psyche core Fable and awaiting the living.
 Library
 []
-[ Document.Vector<Block>
-  Section.{ Title Vector<Block> }           ; a heading and what is under it
+[ Document.⟦ Block ⟧
+  Section.{ Title ⟦ Block ⟧ }           ; a heading and what is under it
   Block.[ Statement.Text                    ; a paragraph
           Section
           CodeBlock                         ; a fence; Mermaid is a figure
-          List.Vector<Block>
-          Quote.Vector<Block>
-          Table.Vector<Row> ]
-  Row.Vector<Text>
+          List.⟦ Block ⟧
+          Quote.⟦ Block ⟧
+          Table.⟦ Row ⟧ ]
+  Row.⟦ Text ⟧
   Title.Text                                ; a heading's words
   ProgrammingLanguage.[ Ethos Datom Rust Nix Shell Ini Toml Mermaid Plain ]
-  Text.Vector<TextPart>                     ; inside a paragraph or a heading
+  Text.⟦ TextPart ⟧                     ; inside a paragraph or a heading
   TextPart.[ Words.String                   ; one part of a text, in one style
              Emphasis.Text
              Strong.Text
@@ -22,9 +22,9 @@ Library
   CodeBlock.{ ProgrammingLanguage String }  ; a fence: its programming language and its text, plain
   Reference.{ Text Url }                    ; a link: its words and its target
   Url.String                                ; the link target, as written
-  Place.Vector<Text>                        ; the titles above a block, from the root
+  Place.⟦ Text ⟧                        ; the titles above a block, from the root
   Depth.Integer
-  Outline.{ Title Vector<Outline> }
+  Outline.{ Title ⟦ Outline ⟧ }
   Kind.[ Headings Statements CodeBlocks InlineCode References ]
   Hit.{ Place Block }                       ; where a search matched, and the block it matched in
   Pattern.String
@@ -36,9 +36,9 @@ Library
                            Expected.Block
                            Found.Block } ] ]
 ; what is asked of a document
-[ Structural.[ outline.{ [ Depth ] [ Vector<Outline> ] } ; the headings, to a depth: one per top-level section
-               code.{ [ Place ] [ Vector<CodeBlock> ] }    ; the code blocks under a section
-               references.{ [ Place ] [ Vector<Reference> ] }
-               search.{ [ Kind Pattern ] [ Vector<Hit> ] }   ; a string search over one kind; each hit with its block
+[ Structural.[ outline.{ [ Depth ] [ ⟦ Outline ⟧ ] } ; the headings, to a depth: one per top-level section
+               code.{ [ Place ] [ ⟦ CodeBlock ⟧ ] }    ; the code blocks under a section
+               references.{ [ Place ] [ ⟦ Reference ⟧ ] }
+               search.{ [ Kind Pattern ] [ ⟦ Hit ⟧ ] }   ; a string search over one kind; each hit with its block
                edit!{ [ Edit ] [ Result<Document EditRefusal> ] } ] ]
 [ Document.[ Structural ] ]

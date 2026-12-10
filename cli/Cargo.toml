@@ -1,7 +1,7 @@
 [package]
 name                       = "sema-cli"
 description                = "The sema translator: a Markdown file read as a Module, asked in datom, answered in datom."
-version.workspace          = true
+version                    = "0.1.1"
 edition.workspace          = true
 rust-version.workspace     = true
 license.workspace          = true
@@ -13,5 +13,5 @@ path = "main.rs"
 
 [dependencies]
 sema        = { path = "..", features = ["datom"] }
-datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "09a0526" }
-protos      = { git = "https://github.com/LiGoldragon/protos", rev = "c93b598" }
+datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "8c83c8ec4072a5d5ade1faca752d5b1c3a277f2f" }
+protos      = { git = "https://github.com/LiGoldragon/protos", rev = "88d3cdb6a59ac7399c81a672e2c469a85e4743cb" }

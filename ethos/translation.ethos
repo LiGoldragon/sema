@@ -5,8 +5,8 @@ Library
 [ sema:[ Text Outline Place Hit Document ] ]               ; imports: the contract's types
 [ InlineMarkdown.String                                    ; types: a Text as its Markdown inline string, the marks kept
   RenderedOutline.{ InlineMarkdown                         ;   a heading as written, and the headings under it
-                    Vector<RenderedOutline> }
-  RenderedPlace.Vector<InlineMarkdown>                     ;   the titles above a block, each as written; typed at the CLI too
+                    ⟦ RenderedOutline ⟧ }
+  RenderedPlace.⟦ InlineMarkdown ⟧                     ;   the titles above a block, each as written; typed at the CLI too
   RenderedHit.{ RenderedPlace                              ;   where a search matched,
                 MarkdownBlock.String }                     ;   and the block it matched in, printed as Markdown
   PlaceRefusal.[ NoSuchSection.RenderedPlace               ;   a typed place matched no section, up to the title that did not match,

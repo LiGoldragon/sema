@@ -2,8 +2,11 @@
     dead_code,
     non_camel_case_types,
     non_snake_case,
+    unused_extern_crates,
     clippy::type_complexity
 )]
+#[rustfmt::skip]
+extern crate alloc;
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -22,19 +25,19 @@ pub enum Piece {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct Pieces(pub std::vec::Vec<Piece>);
+pub struct Pieces(pub alloc::vec::Vec<Piece>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct OpenSection {
     pub depth: sema::Depth,
     pub title: sema::Title,
-    pub block_vector: std::vec::Vec<sema::Block>,
+    pub block_vector: alloc::vec::Vec<sema::Block>,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct SourceLines(pub std::vec::Vec<String>);
+pub struct SourceLines(pub alloc::vec::Vec<alloc::string::String>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -67,7 +70,7 @@ pub struct PlacedBlock {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct Remaining(pub std::vec::Vec<sema::Text>);
+pub struct Remaining(pub alloc::vec::Vec<sema::Text>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -95,7 +98,7 @@ pub struct Header(pub bool);
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct Row_Data {
-    pub text_vector: std::vec::Vec<sema::Text>,
+    pub text_vector: alloc::vec::Vec<sema::Text>,
     pub header: Header,
 }
 #[rustfmt::skip]
@@ -108,18 +111,20 @@ pub enum PrintStep {
 }
 #[rustfmt::skip]
 pub trait Readable {
-    fn pieces(&self) -> std::result::Result<std::vec::Vec<Piece>, sema::Line>;
-    fn piece(&self) -> std::result::Result<Piece, sema::Line>;
-    fn contained(&self) -> std::result::Result<std::vec::Vec<sema::Block>, sema::Line>;
-    fn list(&self) -> std::result::Result<sema::Block, sema::Line>;
-    fn table(&self) -> std::result::Result<sema::Block, sema::Line>;
-    fn text(&self) -> std::result::Result<sema::Text, sema::Line>;
-    fn text_part(&self) -> std::result::Result<sema::TextPart, sema::Line>;
+    fn pieces(&self) -> core::result::Result<alloc::vec::Vec<Piece>, sema::Line>;
+    fn piece(&self) -> core::result::Result<Piece, sema::Line>;
+    fn contained(
+        &self,
+    ) -> core::result::Result<alloc::vec::Vec<sema::Block>, sema::Line>;
+    fn list(&self) -> core::result::Result<sema::Block, sema::Line>;
+    fn table(&self) -> core::result::Result<sema::Block, sema::Line>;
+    fn text(&self) -> core::result::Result<sema::Text, sema::Line>;
+    fn text_part(&self) -> core::result::Result<sema::TextPart, sema::Line>;
     fn line(&self) -> sema::Line;
 }
 #[rustfmt::skip]
 pub trait Nestable {
-    fn nested(&self) -> std::result::Result<std::vec::Vec<sema::Block>, sema::Line>;
+    fn nested(&self) -> core::result::Result<alloc::vec::Vec<sema::Block>, sema::Line>;
 }
 #[rustfmt::skip]
 pub trait Quotable {
@@ -133,22 +138,22 @@ pub trait Configurable {
 }
 #[rustfmt::skip]
 pub trait FrontMatterReadable {
-    fn front_matter(&self) -> std::result::Result<sema::FrontMatter, sema::ReadRefusal>;
+    fn front_matter(&self) -> core::result::Result<sema::FrontMatter, sema::ReadRefusal>;
     fn refused(&self, input: i64) -> sema::ReadRefusal;
     fn missing(&self, input: MissingField) -> sema::ReadRefusal;
 }
 #[rustfmt::skip]
 pub trait ScalarReadable {
     fn plain_scalar(&self) -> bool;
-    fn description(&self) -> std::option::Option<String>;
-    fn printed_description(&self) -> String;
-    fn names(&self) -> std::option::Option<std::vec::Vec<sema::ModuleName>>;
-    fn name(&self) -> std::option::Option<sema::ModuleName>;
+    fn description(&self) -> core::option::Option<alloc::string::String>;
+    fn printed_description(&self) -> alloc::string::String;
+    fn names(&self) -> core::option::Option<alloc::vec::Vec<sema::ModuleName>>;
+    fn name(&self) -> core::option::Option<sema::ModuleName>;
 }
 #[rustfmt::skip]
 pub trait Spellable {
-    fn spelling(&self) -> String;
-    fn spelled(input: String) -> std::option::Option<Self>
+    fn spelling(&self) -> alloc::string::String;
+    fn spelled(input: alloc::string::String) -> core::option::Option<Self>
     where
         Self: Sized;
 }
@@ -160,30 +165,30 @@ pub trait Bulleted {
 }
 #[rustfmt::skip]
 pub trait Placeable {
-    fn placed(&self) -> std::vec::Vec<PlacedBlock>;
+    fn placed(&self) -> alloc::vec::Vec<PlacedBlock>;
 }
 #[rustfmt::skip]
 pub trait Relatable {
-    fn under(&self, input: std::vec::Vec<sema::Text>) -> bool;
-    fn within(&self, input: std::vec::Vec<sema::Text>) -> sema::Place;
+    fn under(&self, input: alloc::vec::Vec<sema::Text>) -> bool;
+    fn within(&self, input: alloc::vec::Vec<sema::Text>) -> sema::Place;
 }
 #[rustfmt::skip]
 pub trait Textual {
-    fn own_texts(&self) -> std::vec::Vec<sema::Text>;
+    fn own_texts(&self) -> alloc::vec::Vec<sema::Text>;
 }
 #[rustfmt::skip]
 pub trait Searchable {
-    fn plain(&self) -> String;
-    fn references(&self) -> std::vec::Vec<sema::Reference>;
-    fn inline_codes(&self) -> std::vec::Vec<String>;
+    fn plain(&self) -> alloc::string::String;
+    fn references(&self) -> alloc::vec::Vec<sema::Reference>;
+    fn inline_codes(&self) -> alloc::vec::Vec<alloc::string::String>;
 }
 #[rustfmt::skip]
 pub trait Outlinable {
-    fn outlined(&self, input: i64) -> std::vec::Vec<sema::Outline>;
+    fn outlined(&self, input: i64) -> alloc::vec::Vec<sema::Outline>;
 }
 #[rustfmt::skip]
 pub trait Editable {
-    fn apply(&mut self, input: PendingEdit) -> std::option::Option<sema::EditRefusal>;
+    fn apply(&mut self, input: PendingEdit) -> core::option::Option<sema::EditRefusal>;
 }
 #[rustfmt::skip]
 const _: () = {
