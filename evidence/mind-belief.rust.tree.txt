@@ -1,0 +1,41 @@
+Document(
+    [
+        Statement(
+            [
+                Words(
+                    "Crystallized psyche is in the psyche-belief repository, in ",
+                ),
+                Code(
+                    "spirit/",
+                ),
+                Words(
+                    ", ",
+                ),
+                Code(
+                    "intent/",
+                ),
+                Words(
+                    " and ",
+                ),
+                Code(
+                    "vision/",
+                ),
+                Words(
+                    ", one module per subject: ",
+                ),
+                Code(
+                    "vision/ethos.md",
+                ),
+                Words(
+                    " is the skill ",
+                ),
+                Code(
+                    "vision-ethos",
+                ),
+                Words(
+                    ".",
+                ),
+            ],
+        ),
+    ],
+)

@@ -1,0 +1,99 @@
+this derivation will be built:
+  /nix/store/39ndw2ry07y5jydj3bip19h9gsah70ss-sema-v0-0.1.0.drv
+building '/nix/store/39ndw2ry07y5jydj3bip19h9gsah70ss-sema-v0-0.1.0.drv' on 'ssh-ng://nix-ssh@prometheus.goldragon.criome'...
+copying 1 paths...
+copying path '/nix/store/6pij1fgdqq4phjcfd2zrv04zihq8zwgg-source' to 'ssh-ng://nix-ssh@prometheus.goldragon.criome'...
+building '/nix/store/39ndw2ry07y5jydj3bip19h9gsah70ss-sema-v0-0.1.0.drv'...
+sema-v0> Running phase: unpackPhase
+sema-v0> unpacking source archive /nix/store/6pij1fgdqq4phjcfd2zrv04zihq8zwgg-source
+sema-v0> source root is source
+sema-v0> Running phase: patchPhase
+sema-v0> Running phase: updateAutotoolsGnuConfigScriptsPhase
+sema-v0> Running phase: configurePhase
+sema-v0> no configure script, doing nothing
+sema-v0> Running phase: buildPhase
+sema-v0>    Compiling sema-v0 v0.1.0 (/build/source)
+sema-v0>     Finished `test` profile [unoptimized + debuginfo] target(s) in 1.70s
+sema-v0>      Running unittests src/lib.rs (target/debug/deps/sema_v0-f3630323169856b5)
+sema-v0> 
+sema-v0> running 0 tests
+sema-v0> 
+sema-v0> test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+sema-v0> 
+sema-v0>      Running unittests src/main.rs (target/debug/deps/sema_v0-239c4025b667688b)
+sema-v0> 
+sema-v0> running 0 tests
+sema-v0> 
+sema-v0> test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+sema-v0> 
+sema-v0>      Running tests/rust.rs (target/debug/deps/rust-1af67bd638abff58)
+sema-v0> 
+sema-v0> running 47 tests
+sema-v0> test accepted_crlf_normalizes ... ok
+sema-v0> test code_fence_collision ... ok
+sema-v0> test code_span_closes_on_exact_run_only ... ok
+sema-v0> test code_span_padding ... ok
+sema-v0> test all_languages ... ok
+sema-v0> test edit_refusal_leaves_original ... ok
+sema-v0> test empty_fence_body_has_empty_text ... ok
+sema-v0> test all_blocks ... ok
+sema-v0> test edits_mutate_atomically ... ok
+sema-v0> test escaped_inline ... ok
+sema-v0> test emphasis_flanking_observes_punctuation_and_words ... ok
+sema-v0> test empty ... ok
+sema-v0> test literal_inner_markers_remain_content ... ok
+sema-v0> test infallible_queries_use_iterative_deep_inline_walks ... ok
+sema-v0> test empty_code ... ok
+sema-v0> test malformed_forms ... ok
+sema-v0> test multi_block_list_item_refused ... ok
+sema-v0> test lazy_container_continuation_is_refused ... ok
+sema-v0> test negative_outline_depth_is_total ... ok
+sema-v0> test emphasis_nested_different ... ok
+sema-v0> test nested_list_single_block ... ok
+sema-v0> test markdown_targets_stay_exact_urls ... ok
+sema-v0> test nested_same_marker_emphasis_is_refused_before_reinterpretation ... ok
+sema-v0> test nested_quote_section ... ok
+sema-v0> test edit_quote_section_only ... ok
+sema-v0> test nonpunctuation_backslash_is_literal ... ok
+sema-v0> test print_refuses_lossy_tree ... ok
+sema-v0> test paragraphs_are_statements ... ok
+sema-v0> test outline_depth ... ok
+sema-v0> test public_deep_inline_tree_print_refuses ... ok
+sema-v0> test query_missing_returns_empty ... ok
+sema-v0> test public_deep_tree_fallible_operations_refuse ... ok
+sema-v0> test repeated_old_is_ambiguous ... ok
+sema-v0> test query_duplicate_path_collects_all_matches ... ok
+sema-v0> test rich_code_text_has_explicit_projection_gap ... ok
+sema-v0> test skipped_heading_levels_normalize ... ok
+sema-v0> test references_in_table_and_emphasis ... ok
+sema-v0> test trailing_hash_is_content ... ok
+sema-v0> test tree_has_no_source ... ok
+sema-v0> test typed_place_projection_is_explicitly_incomplete ... ok
+sema-v0> test total_reference_query_collects_duplicate_sections_once_each ... ok
+sema-v0> test search_kinds_literal ... ok
+sema-v0> test underscores_inside_words_are_literal ... ok
+sema-v0> test table_retains_empty_edge_cells ... ok
+sema-v0> test unsupported_forms ... ok
+sema-v0> test unicode ... ok
+sema-v0> test whitespace_adjacent_emphasis_markers_stay_literal ... ok
+sema-v0> 
+sema-v0> test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+sema-v0> 
+sema-v0>    Doc-tests sema_v0
+sema-v0> 
+sema-v0> running 0 tests
+sema-v0> 
+sema-v0> test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+sema-v0> 
+sema-v0>    Compiling sema-v0 v0.1.0 (/build/source)
+sema-v0>     Finished `release` profile [optimized] target(s) in 1.97s
+sema-v0> Running phase: installPhase
+sema-v0> Running phase: fixupPhase
+sema-v0> shrinking RPATHs of ELF executables and libraries in /nix/store/p11y1nwpan73a8s68d5gifn8g9zva42i-sema-v0-0.1.0
+sema-v0> shrinking /nix/store/p11y1nwpan73a8s68d5gifn8g9zva42i-sema-v0-0.1.0/bin/sema-v0
+sema-v0> checking for references to /build/ in /nix/store/p11y1nwpan73a8s68d5gifn8g9zva42i-sema-v0-0.1.0...
+sema-v0> patching script interpreter paths in /nix/store/p11y1nwpan73a8s68d5gifn8g9zva42i-sema-v0-0.1.0
+sema-v0> stripping (with command strip and flags -S -p) in /nix/store/p11y1nwpan73a8s68d5gifn8g9zva42i-sema-v0-0.1.0/bin
+copying 1 paths...
+copying path '/nix/store/p11y1nwpan73a8s68d5gifn8g9zva42i-sema-v0-0.1.0' from 'ssh-ng://nix-ssh@prometheus.goldragon.criome'...
+/nix/store/p11y1nwpan73a8s68d5gifn8g9zva42i-sema-v0-0.1.0

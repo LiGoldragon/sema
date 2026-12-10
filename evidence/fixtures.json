@@ -1,0 +1,51 @@
+[
+  {
+    "repository": "psyche-belief",
+    "revision": "738727d23ec9e9cc6f37b018f428eee5c6cee057",
+    "path": "vision/long-sema.md",
+    "sha256_verified": "8adc34608250d1a949dccc30e35b0f1b32ff454e3eed4a26d7b831808a0e743d",
+    "strict_full_fixture": {
+      "accepted": false,
+      "kind": "unsupported",
+      "line": 1,
+      "detail": "YAML front matter or thematic break has no v0 Block variant"
+    },
+    "projection": "body-only; YAML envelope removed by external fixture adapter",
+    "source_bytes": 428,
+    "body_bytes": 282,
+    "printed_bytes": 282,
+    "full_fixture_byte_equal": false,
+    "body_byte_equal": true,
+    "typed_tree_roundtrip_equal": true,
+    "shape": {
+      "Document": 1,
+      "Statement": 3,
+      "Words": 3
+    }
+  },
+  {
+    "repository": "mind-belief",
+    "revision": "caf08a7a1da94245c3485dfe62b6f5355b111d9f",
+    "path": "knowledge/psyche.md",
+    "sha256_verified": "4b47ddcd5c1407bd23f23013f5b7a7bcb88ebc6c56a5fd2027af5d940926a6f1",
+    "strict_full_fixture": {
+      "accepted": false,
+      "kind": "unsupported",
+      "line": 1,
+      "detail": "YAML front matter or thematic break has no v0 Block variant"
+    },
+    "projection": "body-only; YAML envelope removed by external fixture adapter",
+    "source_bytes": 243,
+    "body_bytes": 166,
+    "printed_bytes": 166,
+    "full_fixture_byte_equal": false,
+    "body_byte_equal": true,
+    "typed_tree_roundtrip_equal": true,
+    "shape": {
+      "Document": 1,
+      "Statement": 1,
+      "Words": 6,
+      "InlineCode": 5
+    }
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "binary": "/nix/store/p11y1nwpan73a8s68d5gifn8g9zva42i-sema-v0-0.1.0/bin/sema-v0",
+  "fixtures": [
+    {
+      "repository": "psyche-belief",
+      "revision": "738727d23ec9e9cc6f37b018f428eee5c6cee057",
+      "path": "vision/long-sema.md",
+      "sha256_verified": "8adc34608250d1a949dccc30e35b0f1b32ff454e3eed4a26d7b831808a0e743d",
+      "strict_full_fixture": {
+        "exit": 1,
+        "error": "Unsupported at line 1: YAML front matter/thematic break has no Block variant"
+      },
+      "adapter": "external body-only projection, YAML front matter excluded",
+      "front_matter": "---\ndescription: Sema as it is to be past the compromised phase: whole, paralinguistic, rendered from dictation.\ndependencies: [vision-sema]\n---\n",
+      "source_bytes": 428,
+      "envelope_through_closing_delimiter_bytes": 145,
+      "remaining_body_bytes_including_separator": 283,
+      "separator_blank_bytes_explicitly_removed": 1,
+      "postseparator_body_bytes": 282,
+      "printed_bytes": 282,
+      "remaining_body_byte_equal": false,
+      "remaining_body_typed_tree_equal": true,
+      "full_fixture_byte_equal": false,
+      "postseparator_body_byte_equal": true,
+      "typed_tree_roundtrip_equal": true,
+      "shape": {
+        "Document": 1,
+        "Statement": 3,
+        "Words": 3,
+        "Code": 0
+      }
+    },
+    {
+      "repository": "mind-belief",
+      "revision": "caf08a7a1da94245c3485dfe62b6f5355b111d9f",
+      "path": "knowledge/psyche.md",
+      "sha256_verified": "4b47ddcd5c1407bd23f23013f5b7a7bcb88ebc6c56a5fd2027af5d940926a6f1",
+      "strict_full_fixture": {
+        "exit": 1,
+        "error": "Unsupported at line 1: YAML front matter/thematic break has no Block variant"
+      },
+      "adapter": "external body-only projection, YAML front matter excluded",
+      "front_matter": "---\ndescription: Where the psyche's records are found.\ndependencies: []\n---\n",
+      "source_bytes": 243,
+      "envelope_through_closing_delimiter_bytes": 76,
+      "remaining_body_bytes_including_separator": 167,
+      "separator_blank_bytes_explicitly_removed": 1,
+      "postseparator_body_bytes": 166,
+      "printed_bytes": 166,
+      "remaining_body_byte_equal": false,
+      "remaining_body_typed_tree_equal": true,
+      "full_fixture_byte_equal": false,
+      "postseparator_body_byte_equal": true,
+      "typed_tree_roundtrip_equal": true,
+      "shape": {
+        "Document": 1,
+        "Statement": 1,
+        "Words": 6,
+        "Code": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[package]
+name = "sema-v0"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "sema-v0"
+path = "src/main.rs"
