@@ -1,8 +1,10 @@
 ; The lane's own working types and traits: the walk between Markdown and the Document, not part of the contract.
 ; Every trait the lane's bodies implement is declared here; comrak's types bear them, and no comrak type is in a signature.
 Library
-[ sema:[ Depth Title Block Line Text TextPart Reference Place Outline Edit EditRefusal  ; imports: the contract's types
-         ReadRefusal FrontMatter FrontMatterField ModuleName Document ProgrammingLanguage Placement ] ]
+[ document:[ Depth Title Block Text TextPart Reference Place Outline Edit EditRefusal  ; imports: the contract's types
+             Document ProgrammingLanguage ]
+  markdown:[ Line ReadRefusal FrontMatterField ]
+  module:[ FrontMatter ModuleName Placement ] ]
 [ Piece.[ Heading.{ Depth Title Line }       ; types: a heading or a block, before headings nest into sections
           Block ]
   Pieces.⟦ Piece ⟧                       ;   the pieces of a container, in reading order

@@ -12,7 +12,7 @@ Library
           Table.⟦ Row ⟧ ]
   Row.⟦ Text ⟧
   Title.Text                                ; a heading's words
-  ProgrammingLanguage.[ Ethos Datom Rust Nix Shell Ini Toml Mermaid Plain ]
+  ProgrammingLanguage.[ Logos Datom Rust Nix Shell Ini Toml Mermaid Plain ]
   Text.⟦ TextPart ⟧                     ; inside a paragraph or a heading
   TextPart.[ Words.String                   ; one part of a text, in one style
              Emphasis.Text

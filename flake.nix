@@ -27,7 +27,7 @@
           ...
         }:
         let
-          # The hand-written source; src/generated/ is ethos-zero's, proved
+          # The hand-written source; src/generated/ is logos-zero's, proved
           # fresh by the build script.
           handWritten = pkgs.lib.cleanSourceWith {
             src = ./.;
@@ -59,9 +59,9 @@
             [ $status = 0 ] && touch $out
           '';
           doc-sema = doc "sema" [ "default" "datom" ] [ "-D" "warnings" ];
-          # No type or trait is declared by hand: every one is generated from the ethos.
+          # No type or trait is declared by hand: every one is generated from the logos.
           no-hand-written-declarations =
-            grepRefuses "no-hand-written-declarations" "every type and trait is declared in the ethos"
+            grepRefuses "no-hand-written-declarations" "every type and trait is declared in the logos"
               "^[[:space:]]*(pub(\\([^)]*\\))? )?(struct|enum|trait|type|union) "
               [
                 "src"

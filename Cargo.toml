@@ -12,7 +12,7 @@ publish      = false
 [package]
 name                       = "sema"
 description                = "Sema version 0: Markdown read into a typed document tree and printed back."
-version                    = "0.1.1"
+version                    = "0.2.0"
 edition.workspace          = true
 rust-version.workspace     = true
 license.workspace          = true
@@ -27,7 +27,10 @@ rkyv        = { version = "0.8", default-features = false, features = ["std", "b
 # serde with derive: the build base builds serde 1.0.229 with derive for every
 # repository, attaching serde_derive, so this workspace carries that edge.
 serde       = { version = "1.0.229", features = ["derive"] }
-datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "8c83c8ec4072a5d5ade1faca752d5b1c3a277f2f", optional = true }
+datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "af2c61709a13ed0d6b1b708ad7ac230918fb415b", optional = true }
+
+# All generated Libraries include a Signal digest, even without the datom feature.
+signal      = { git = "https://github.com/LiGoldragon/signal", rev = "b18e82df2841f2f9ff44ecfd821d1e8196471eac" }
 
 [build-dependencies]
-ethos-zero = { git = "https://github.com/LiGoldragon/ethos-zero", rev = "689ad7551f02b832ba7f4cab983f062aad305a39" }
+logos-zero = { git = "https://github.com/LiGoldragon/logos-zero", rev = "750804a0b434367d558c5fd5ab0a198effc6ccd2" }

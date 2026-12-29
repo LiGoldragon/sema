@@ -6,7 +6,7 @@ use crate::reading::Spellable;
 impl Spellable for ProgrammingLanguage {
     fn spelling(&self) -> String {
         let spelling = match self {
-            ProgrammingLanguage::Ethos => "ethos",
+            ProgrammingLanguage::Logos => "logos",
             ProgrammingLanguage::Datom => "datom",
             ProgrammingLanguage::Rust => "rust",
             ProgrammingLanguage::Nix => "nix",
@@ -21,7 +21,7 @@ impl Spellable for ProgrammingLanguage {
 
     fn spelled(spelling: String) -> Option<Self> {
         [
-            ProgrammingLanguage::Ethos,
+            ProgrammingLanguage::Logos,
             ProgrammingLanguage::Datom,
             ProgrammingLanguage::Rust,
             ProgrammingLanguage::Nix,

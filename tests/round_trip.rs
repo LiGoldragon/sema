@@ -67,7 +67,7 @@ fn a_module_opened_lower_prints_one_level_up() {
 #[test]
 fn every_fence_spelling_round_trips() {
     round_trips(
-        "```ethos\n```\n\n```datom\n```\n\n```rust\n```\n\n```nix\n```\n\n```sh\n```\n\n```ini\n```\n\n```toml\n```\n\n```mermaid\n```\n\n```\n```\n",
+        "```logos\n```\n\n```datom\n```\n\n```rust\n```\n\n```nix\n```\n\n```sh\n```\n\n```ini\n```\n\n```toml\n```\n\n```mermaid\n```\n\n```\n```\n",
     );
 }
 
@@ -93,9 +93,9 @@ fn runs_are_typed() {
 
 #[test]
 fn fence_holds_its_language() {
-    let document = composed("```ethos\nLibrary\n[]\n```\n");
+    let document = composed("```logos\nLibrary\n[]\n```\n");
     let expected = Document(vec![Block::CodeBlock(CodeBlock {
-        programming_language: ProgrammingLanguage::Ethos,
+        programming_language: ProgrammingLanguage::Logos,
         string: "Library\n[]".to_string(),
     })]);
     assert_eq!(document, expected);

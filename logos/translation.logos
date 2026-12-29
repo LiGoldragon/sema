@@ -2,7 +2,7 @@
 ; Markdown is the translator's language, so a Text is shown as its Markdown inline string, the marks kept.
 ; Ruled by Psyche core Fable, relayed by Psyche core Opus, 2026-11-08.
 Library
-[ sema:[ Text Outline Place Hit Document ] ]               ; imports: the contract's types
+[ document:[ Text Outline Place Hit Document ] ]               ; imports: the contract's types
 [ InlineMarkdown.String                                    ; types: a Text as its Markdown inline string, the marks kept
   RenderedOutline.{ InlineMarkdown                         ;   a heading as written, and the headings under it
                     ⟦ RenderedOutline ⟧ }

@@ -13,7 +13,7 @@ fn place(titles: &[&str]) -> Place {
 
 fn module() -> Document {
     Markdown(
-        "# The Belief Nexus\n\nIt holds beliefs, see [the spec](https://example.org).\n\n## Signal\n\n```ethos\nSignal\n```\n\n- A [list link](#memory)\n\n## Memory\n\n```rust\nlet memory = 1;\n```\n"
+        "# The Belief Nexus\n\nIt holds beliefs, see [the spec](https://example.org).\n\n## Signal\n\n```logos\nSignal\n```\n\n- A [list link](#memory)\n\n## Memory\n\n```rust\nlet memory = 1;\n```\n"
             .to_string(),
     )
     .compose()
@@ -23,7 +23,7 @@ fn module() -> Document {
 #[test]
 fn code_under_a_section() {
     let expected = vec![CodeBlock {
-        programming_language: ProgrammingLanguage::Ethos,
+        programming_language: ProgrammingLanguage::Logos,
         string: "Signal".to_string(),
     }];
     assert_eq!(
